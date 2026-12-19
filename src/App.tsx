@@ -1,5 +1,5 @@
 import React from 'react';
-import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import { LandingPage } from './pages/LandingPage';
 import { UserLayout } from './pages/user/UserLayout';
@@ -22,7 +22,7 @@ export default function App() {
   return (
     <AppProvider>
       <BrowserRouter>
-        <HashRouter>
+        <BrowserRouter>
           <Route path="/" element={<LandingPage />} />
 
           <Route path="/app" element={<UserLayout />}>
@@ -45,7 +45,7 @@ export default function App() {
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
-        </HashRouter>
+        </BrowserRouter>
       </BrowserRouter>
     </AppProvider>
   );
